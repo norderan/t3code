@@ -16,9 +16,8 @@ desktop_path="$HOME/.local/share/applications/t3code-fork.desktop"
 
 cd "$repo_dir"
 vp i
-rm -f release/*.AppImage
+rm -f release/*.AppImage release/*.deb
 T3CODE_GLIBC_CEILING="$(ldd --version | head -1 | grep -oE '[0-9]+\.[0-9]+$')" \
-  T3CODE_SKIP_DEB=1 \
   vp run dist:desktop:linux
 
 built="$(ls -t release/*.AppImage | head -1)"
