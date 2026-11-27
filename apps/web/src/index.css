@@ -2500,7 +2500,10 @@ code {
   overflow-wrap: break-word;
 }
 
+/* Math SVG places each glyph by its left edge; RTL would anchor glyphs by their right edge. */
 .chat-markdown [data-markdown-math] {
+  direction: ltr;
+  unicode-bidi: isolate;
   font-weight: normal;
   font-style: normal;
 }

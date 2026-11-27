@@ -87,6 +87,7 @@ Keep this list current. Each entry is a possible rebase conflict.
 | ------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `scripts/linux-glibc.ts` | `T3CODE_GLIBC_CEILING` overrides the glibc build ceiling (default `2.39`). | Fedora 43 has glibc 2.42, and the release check rejects it. Local builds only. |
 | `CLAUDE.md`              | Imports this file.                                                         | Claude Code reads the fork workflow.                                           |
+| `apps/web/src/index.css` | Inline math (`[data-markdown-math]`) is always LTR and bidi-isolated.      | Inline formulas in Hebrew (RTL) text drew glyphs on top of each other.         |
 
 New files: `FORK.md`, `scripts/local-install.sh`.
 
