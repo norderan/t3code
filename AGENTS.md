@@ -155,3 +155,14 @@ Read the matching doc before changing code in that area; code review enforces th
 - No continuously repainting animations; they peg the GPU on high-refresh displays.
 - Security matters, but do not over-index on dev-mode or maintainer-only features. Read [SECURITY.md](SECURITY.md) before auditing or triaging reports.
 - If a rule here fights the task in front of you, say so loudly and get a human sign-off before breaking it.
+
+## Fork: ship a change to the installed app
+
+This checkout is a private fork. Read [FORK.md](FORK.md) before you commit. The user's daily app is the installed AppImage (**T3 Code (Fork)**), not the dev server. It changes only when `scripts/local-install.sh` runs, so a feature that works in `vp run dev` is not yet in the user's app. When the user asks to ship or install a change:
+
+1. Commit on `custom`. Leave `pnpm-lock.yaml` out unless you added a dependency.
+2. `git push`.
+3. Run `scripts/local-install.sh` in the foreground with a 10-minute timeout. The build takes about 2 minutes.
+4. Tell the user to restart **T3 Code (Fork)**.
+
+The app can stay open during the install: `install` writes a new file, and the running app keeps its old copy until the restart. You probably run inside that app, so leave it running. When the user says a feature is missing, compare the `Comment=` line in `~/.local/share/applications/t3code-fork.desktop` (the installed commit) with `git log -1`.
