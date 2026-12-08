@@ -75,7 +75,7 @@ Do this often. Small updates give small conflicts.
 3. Copies the AppImage to `~/Applications/T3-Code-Fork.AppImage`.
 4. Writes the menu entry `~/.local/share/applications/t3code-fork.desktop`. Its comment shows the branch and commit of the build.
 
-The build takes approximately 2 minutes. Close the stable app before the install, then open it again.
+The build takes approximately 2 minutes. The stable app can stay open during the install. Restart it to get the new build.
 
 The local build has no update feed (`T3CODE_DESKTOP_UPDATE_REPOSITORY` is not set), so it never replaces itself with an official release. It changes only when you run the script.
 
@@ -87,6 +87,7 @@ Keep this list current. Each entry is a possible rebase conflict.
 | ------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | `scripts/linux-glibc.ts` | `T3CODE_GLIBC_CEILING` overrides the glibc build ceiling (default `2.39`). | Fedora 43 has glibc 2.42, and the release check rejects it. Local builds only. |
 | `CLAUDE.md`              | Imports this file.                                                         | Claude Code reads the fork workflow.                                           |
+| `AGENTS.md`              | Adds the section "Fork: ship a change to the installed app" at the end.    | Agents other than Claude Code do not read `CLAUDE.md`.                         |
 | `apps/web/src/index.css` | Inline math (`[data-markdown-math]`) is always LTR and bidi-isolated.      | Inline formulas in Hebrew (RTL) text drew glyphs on top of each other.         |
 
 New files: `FORK.md`, `scripts/local-install.sh`.
