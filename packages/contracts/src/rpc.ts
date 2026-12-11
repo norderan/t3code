@@ -5,6 +5,7 @@ import {
   OrchestrationV2SearchThreadsInput,
   OrchestrationV2SearchThreadsResult,
 } from "./orchestrationV2.ts";
+import { ForkUpdateApplyResult, ForkUpdateCheckResult, ForkUpdateError } from "./forkUpdate.ts";
 import { OrchestrationDispatchCommandError } from "./orchestrationDispatch.ts";
 import {
   AgentMcpServers,
@@ -632,6 +633,8 @@ export const WS_METHODS = {
   serverUpdateServer: "server.updateServer",
   serverUpdateServerWithProgress: "server.updateServerWithProgress",
   serverCommitDesktopUpdate: "server.commitDesktopUpdate",
+  forkUpdateCheck: "server.forkUpdate.check",
+  forkUpdateApply: "server.forkUpdate.apply",
   serverUpsertKeybinding: "server.upsertKeybinding",
   serverRemoveKeybinding: "server.removeKeybinding",
   serverRunStorageCleanup: "server.runStorageCleanup",
@@ -1005,6 +1008,18 @@ const WsToolsAgentMcpServersRpc = Rpc.make(WS_METHODS.toolsAgentMcpServers, {
   payload: Schema.Struct({}),
   success: AgentMcpServers,
   error: EnvironmentAuthorizationError,
+});
+
+const WsForkUpdateCheckRpc = Rpc.make(WS_METHODS.forkUpdateCheck, {
+  payload: Schema.Struct({}),
+  success: ForkUpdateCheckResult,
+  error: Schema.Union([ForkUpdateError, EnvironmentAuthorizationError]),
+});
+
+const WsForkUpdateApplyRpc = Rpc.make(WS_METHODS.forkUpdateApply, {
+  payload: Schema.Struct({}),
+  success: ForkUpdateApplyResult,
+  error: Schema.Union([ForkUpdateError, EnvironmentAuthorizationError]),
 });
 
 const WsServerRunStorageCleanupRpc = Rpc.make(WS_METHODS.serverRunStorageCleanup, {
@@ -2733,6 +2748,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsProviderInstallSubscribeRpc,
   WsProviderInstallRemoveRpc,
   WsServerUpdateServerRpc,
+  WsForkUpdateCheckRpc,
+  WsForkUpdateApplyRpc,
   WsServerGetNpmReleaseRpc,
   WsServerUpdateServerWithProgressRpc,
   WsServerCommitDesktopUpdateRpc,
