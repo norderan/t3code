@@ -19,6 +19,7 @@ import {
 import * as ProcessRunner from "../processRunner.ts";
 
 const GIT_TIMEOUT = "60 seconds" as const;
+const GIT_FETCH_TIMEOUT = "5 minutes" as const;
 const INSTALL_TIMEOUT = "10 minutes" as const;
 const MAX_OUTPUT_BYTES = 10 * 1024 * 1024;
 const MAX_DETAILS_CHARS = 4_000;
@@ -123,7 +124,7 @@ export const make = Effect.fn("ForkUpdateService.make")(function* (
   const runCommand = (
     command: string,
     args: readonly string[],
-    timeout: typeof GIT_TIMEOUT | typeof INSTALL_TIMEOUT,
+    timeout: typeof GIT_TIMEOUT | typeof GIT_FETCH_TIMEOUT | typeof INSTALL_TIMEOUT,
   ): Effect.Effect<CommandResult, ForkUpdateError> =>
     processRunner
       .run({
@@ -206,10 +207,14 @@ export const make = Effect.fn("ForkUpdateService.make")(function* (
     }
 
     if (fetchUpstream) {
-      const fetched = yield* git(["fetch", "upstream"]);
+      const fetched = yield* runCommand(
+        "git",
+        ["fetch", "--no-tags", "upstream", "+refs/heads/main:refs/remotes/upstream/main"],
+        GIT_FETCH_TIMEOUT,
+      );
       if (fetched.code !== 0) {
         return yield* new ForkUpdateError({
-          message: `git fetch upstream failed: ${combineOutput(fetched) || `exit ${fetched.code}`}`,
+          message: `git fetch upstream main failed: ${combineOutput(fetched) || `exit ${fetched.code}`}`,
         });
       }
     }
