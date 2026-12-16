@@ -9,6 +9,7 @@ import {
   type ProjectId,
 } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
+import { useMessages } from "gt-react";
 import {
   ArrowUpCircleIcon,
   CheckCircle2Icon,
@@ -19,7 +20,6 @@ import {
 } from "lucide-react";
 import { useEffect, useEffectEvent } from "react";
 
-import { m } from "../../i18n/messages";
 import { cn, newMessageId, newProjectId, newThreadId } from "../../lib/utils";
 import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { useProjects } from "../../state/entities";
@@ -54,6 +54,7 @@ function updateForkUiState(patch: Partial<ForkUpdateUiState>): void {
 }
 
 export function SidebarForkUpdatePill() {
+  const m = useMessages();
   const navigate = useNavigate();
   const environmentId = usePrimaryEnvironmentId();
   const connectedEnvironmentIds = useConnectedEnvironmentIds();
