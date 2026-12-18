@@ -38,6 +38,7 @@ import {
 } from "../ui/dialog";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { projectEnvironment } from "~/state/projects";
+import { normalizeMathDelimitersToDollar } from "~/markdown/normalizeMathDelimiters";
 import { useCopyToClipboard } from "~/hooks/useCopyToClipboard";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { readEnvironmentScope, useEnvironmentScope } from "~/state/session";
@@ -118,7 +119,7 @@ export const ProposedPlanCard = memo(function ProposedPlanCard({
   };
 
   const handleCopyPlan = () => {
-    copyToClipboard(saveContents);
+    copyToClipboard(normalizeMathDelimitersToDollar(saveContents));
   };
 
   const openSaveDialog = () => {

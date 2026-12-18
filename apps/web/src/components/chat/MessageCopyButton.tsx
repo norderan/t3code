@@ -8,12 +8,14 @@ import {
   showAnchoredCopyErrorToast,
 } from "../ui/anchoredCopyToast";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
+import { normalizeMathDelimitersToDollar } from "~/markdown/normalizeMathDelimiters";
 
 export const MessageCopyButton = memo(function MessageCopyButton({
   text,
   label: labelProp,
   icon: Icon = CopyIcon,
   extraFlavors,
+  normalizeMath = false,
   size = "xs",
   variant = "outline",
   className,
@@ -22,6 +24,7 @@ export const MessageCopyButton = memo(function MessageCopyButton({
   label?: string;
   icon?: LucideIcon;
   extraFlavors?: Readonly<Record<string, string>>;
+  normalizeMath?: boolean;
   size?: "xs" | "icon-xs";
   variant?: "outline" | "ghost";
   className?: string;
@@ -42,7 +45,9 @@ export const MessageCopyButton = memo(function MessageCopyButton({
       render={
         <Button
           aria-label={label}
-          onClick={() => copyToClipboard(text)}
+          onClick={() =>
+            copyToClipboard(normalizeMath ? normalizeMathDelimitersToDollar(text) : text)
+          }
           ref={ref}
           type="button"
           size={size}
