@@ -2666,8 +2666,6 @@ export default function ChatView(props: ChatViewProps) {
     serverProjection,
     threadStatus,
     activeActivityRun,
-    activeRunningTurnId,
-    timelineEntries,
     timelineAnchorMessageId,
     setTimelineAnchor,
   });
