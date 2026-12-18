@@ -1467,8 +1467,6 @@ describe("MessagesTimeline citations", () => {
       serverProjection: null,
       threadStatus: "live",
       activeActivityRun: null,
-      activeRunningTurnId: null,
-      timelineEntries: entries,
       timelineAnchorMessageId: null,
       setTimelineAnchor,
     });
